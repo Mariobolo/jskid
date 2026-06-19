@@ -14,10 +14,13 @@
     "pack": "electron-builder --dir",
     "dist": "electron-builder",
     "dist-win": "electron-builder --win --x64",
-    "dist-mac": "electron-builder --mac --universal"
+    "dist-mac": "electron-builder --mac --universal",
+    "dist-linux": "electron-builder --linux --x64 --armv7l --arm64",
+    "dist-linux-x64": "electron-builder --linux --x64",
+    "dist-linux-arm": "electron-builder --linux --armv7l",
+    "dist-linux-arm64": "electron-builder --linux --arm64"
   },
-  "dependencies": {
-  },
+  "dependencies": {},
   "devDependencies": {
     "electron": "^30.0.0",
     "electron-builder": "^24.13.3"
@@ -28,6 +31,13 @@
     "directories": {
       "output": "dist"
     },
+    "files": [
+      "main.js",
+      "preload.js",
+      "amac_god_mode.user.js",
+      "automation_rules.js",
+      "package.json"
+    ],
     "win": {
       "target": "portable",
       "artifactName": "${productName}-Windows.exe"
@@ -37,12 +47,27 @@
       "artifactName": "${productName}-Mac.dmg",
       "identity": null
     },
-    "files": [
-      "main.js",
-      "preload.js",
-      "amac_god_mode.user.js",
-      "automation_rules.js",
-      "package.json"
-    ]
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "artifactName": "${productName}-Linux-${arch}.${ext}",
+      "category": "Utility"
+    },
+    "appImage": {
+      "artifactName": "${productName}-${version}-Linux-${arch}.AppImage"
+    },
+    "deb": {
+      "artifactName": "${productName}-${version}-Linux-${arch}.deb",
+      "depends": [
+        "gconf2",
+        "gconf-service",
+        "libappindicator1",
+        "libnotify4",
+        "libxtst6",
+        "xdg-utils"
+      ]
+    }
   }
 }
